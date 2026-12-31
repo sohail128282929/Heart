@@ -37,7 +37,6 @@ function getNextUniqueMessage() {
   }
   return messageQueue.pop();
 }
-
 /* ==========================================================================
    2. AUDIO SYNTHESIZER (Crisp Balloon Pop & Harmonic Chime)
    ========================================================================== */
@@ -75,8 +74,7 @@ function playBalloonPopSound() {
     osc2.start(now + 0.02);
     osc2.stop(now + 0.3);
   } catch (e) {}
-
-
+}
 /* ==========================================================================
    3. THREE.JS SCENE, CAMERA & RENDERER SETUP
    ========================================================================== */

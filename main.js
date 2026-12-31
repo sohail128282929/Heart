@@ -20,10 +20,10 @@ const romanticMessages = [
   "You're My Home 🏠", "Love Uh Sooooooo Much <3 💓", "You're So Adorable, Noor 👉🏻👈🏻", " You're Always In My Mind 🤭",
   "You Make Me Smile 🫠", "Stay Smiling Always 🩶", "Always By Your Side 🩵", "Blessings Always On You 🌷",
   "You Make Everything Better 🤌💓", "Forever Mine 🔐✨", "My Sweetest Addiction 👀❣️", " Forever In Love With You <3 💕",
-  "Yours Truly 💌", "Every Beat Is Yours 🥁", "My Universe 🌌", "Endlessly In Love 💘",
-  "Light Of My Life 💡", "Loving You Forever 🌻", "My Dearest 🌸", "My Forever Valentine 💝",
-  "Pure Magic ✨", "Heartfelt Love ❤️", "My Beautiful Love 🌹", "Forever & Always ✨",
-  "Thinking Of You 💭", "My Lucky Charm 🍀", "You Are My Gift 🎁"
+  "Yours Truly 💌", "Kuchu puchu 🎀", " Geeli Puchhiiisss For uh 👀💓", " Always Falling For You 💖✨",
+  "Glad To Have You 🌷✨", "Love You More Everyday 🎀✨", "You're My Peace 💌", "Sending You Lots Of Love From My Side ❣️✨",
+  "Wishing You The Best 2027 🎆💖", "Happy New Year My Love 🤍✨ ", "Keep Smiling Always 🎀✨", "Khan Ki Sheikh 👉🏻👈🏻💖",
+  "Keep shining My Love ❣️✨", "Best Gift From Allah ( Swt) ✨", "Love You From The Bottom Of My Heart 💖✨"
 ];
 
 let messageQueue = [];

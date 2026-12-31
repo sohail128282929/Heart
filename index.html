@@ -36,49 +36,81 @@
   <source src="/meri%20zindagi%20hai%20tu.mp3" type="audio/mpeg">
 </audio>
 
-<button id="musicBtn" onclick="toggleMusic()" style="
+<button id="musicBtn" onclick="event.stopPropagation(); toggleMusic()" style="
   position: fixed;
-  top: 18px;
-  right: 18px;
-  z-index: 9999;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 8px 14px;
-  border-radius: 20px;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 105, 180, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffe4f0;
+  border: 1px solid rgba(255, 182, 193, 0.35);
+  box-shadow: 0 0 18px rgba(255, 105, 180, 0.25);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: 'Outfit', sans-serif;
   font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
   cursor: pointer;
+  transition: all 0.3s ease;
 ">
-  🎵 Play Music
+  <span id="musicDot" style="
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff7eb3;
+    box-shadow: 0 0 8px #ff7eb3;
+    display: inline-block;
+  "></span>
+  <span id="musicLabel">Play Song</span>
 </button>
 
 <script>
   const music = document.getElementById('bgMusic');
-  const btn = document.getElementById('musicBtn');
+  const label = document.getElementById('musicLabel');
+  const dot = document.getElementById('musicDot');
   let isPlaying = false;
+
+  function updateBtnUI(playing) {
+    if (playing) {
+      label.textContent = 'Playing';
+      dot.style.background = '#4ade80';
+      dot.style.boxShadow = '0 0 10px #4ade80';
+    } else {
+      label.textContent = 'Play Song';
+      dot.style.background = '#ff7eb3';
+      dot.style.boxShadow = '0 0 8px #ff7eb3';
+    }
+  }
 
   function toggleMusic() {
     if (isPlaying) {
       music.pause();
-      btn.innerHTML = '🎵 Play Music';
+      isPlaying = false;
     } else {
       music.play();
-      btn.innerHTML = '⏸️ Playing';
+      isPlaying = true;
     }
-    isPlaying = !isPlaying;
+    updateBtnUI(isPlaying);
   }
 
-  document.body.addEventListener('click', function autoPlayOnce() {
+  document.body.addEventListener('click', function autoPlayOnce(e) {
+    if (e.target.closest('#musicBtn')) return;
     if (!isPlaying) {
       music.play().then(() => {
         isPlaying = true;
-        btn.innerHTML = '⏸️ Playing';
+        updateBtnUI(true);
       }).catch(() => {});
     }
     document.body.removeEventListener('click', autoPlayOnce);
   });
 </script>
+
 </body>
 </html>
 

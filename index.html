@@ -36,7 +36,8 @@
   <source src="/meri%20zindagi%20hai%20tu.mp3" type="audio/mpeg">
 </audio>
 
-<button id="musicBtn" onclick="event.stopPropagation(); toggleMusic()" style="
+<button id="musicBtn" onpointerdown="event.stopPropagation()" ontouchstart="event.stopPropagation()" onclick="event.stopPropagation(); toggleMusic()" style="
+
   position: fixed;
   top: 20px;
   right: 20px;

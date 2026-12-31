@@ -38,8 +38,8 @@ function getNextUniqueMessage() {
   return messageQueue.pop();
 }
 
-/* ==========================================================================
-   2. AUDIO SYNTHESIZER (Soft Romantic Musical Chime)
+  /* ==========================================================================
+   2. AUDIO SYNTHESIZER (Cute UI Heart-React Pop)
    ========================================================================== */
 let audioCtx = null;
 function playBalloonPopSound() {
@@ -49,40 +49,45 @@ function playBalloonPopSound() {
 
     const now = audioCtx.currentTime;
 
-    // Soft Romantic Notes (C5, E5, G5, B5 - Dreamy Chord)
-    const notes = [523.25, 659.25, 783.99, 987.77];
-    const randomNote = notes[Math.floor(Math.random() * notes.length)];
-
-    // Main Soft Bell Tone
+    // 1. Cute "Bloop" Bubble Pitch (Bahut chhota 45ms ka sweep)
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(randomNote, now);
+    osc.frequency.setValueAtTime(380, now);
+    osc.frequency.exponentialRampToValueAtTime(880, now + 0.045);
 
-    // Smooth Fade-in & Fade-out (No harsh click/pop)
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.14, now + 0.03); // Halka aur soft volume
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
 
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start(now);
-    osc.stop(now + 0.65);
+    osc.stop(now + 0.05);
 
-    // Subtle High Sparkle Harmonic
-    const osc2 = audioCtx.createOscillator();
-    const gain2 = audioCtx.createGain();
-    osc2.type = 'sine';
-    osc2.frequency.setValueAtTime(randomNote * 2, now + 0.04);
+    // 2. Soft Airy "Pop" Click (Real bubble phootne ka halka sa touch)
+    const bufferSize = audioCtx.sampleRate * 0.015; // 15ms micro-burst
+    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+    }
 
-    gain2.gain.setValueAtTime(0.001, now + 0.04);
-    gain2.gain.linearRampToValueAtTime(0.05, now + 0.07);
-    gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = noiseBuffer;
 
-    osc2.connect(gain2);
-    gain2.connect(audioCtx.destination);
-    osc2.start(now + 0.04);
-    osc2.stop(now + 0.5);
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1800;
+    filter.Q.value = 1.5;
+
+    const noiseGain = audioCtx.createGain();
+    noiseGain.gain.setValueAtTime(0.12, now + 0.02);
+    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(audioCtx.destination);
+    noise.start(now + 0.02);
   } catch (e) {}
 }
 

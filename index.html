@@ -101,7 +101,7 @@
     updateBtnUI(isPlaying);
   }
 
-  document.body.addEventListener('click', function autoPlayOnce(e) {
+    document.body.addEventListener('click', function autoPlayOnce(e) {
     if (e.target.closest('#musicBtn')) return;
     if (!isPlaying) {
       music.play().then(() => {
@@ -111,6 +111,7 @@
     }
     document.body.removeEventListener('click', autoPlayOnce);
   });
+
 </script>
 
 </body>

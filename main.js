@@ -544,6 +544,8 @@ function handleMouseMove(e) {
 }
 
 function handlePointerDown(e) {
+  if (e.target && e.target.closest('#musicBtn')) return;
+
   const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
   const clientY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
   pointerDownPos = { x: clientX, y: clientY };
@@ -551,6 +553,8 @@ function handlePointerDown(e) {
 }
 
 function handlePointerUp(e) {
+  if (e.target && e.target.closest('#musicBtn')) return;
+
   const clientX = e.clientX || (e.changedTouches && e.changedTouches[0].clientX) || 0;
   const clientY = e.clientY || (e.changedTouches && e.changedTouches[0].clientY) || 0;
 
@@ -591,14 +595,16 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-controls.addEventListener('start', () => { controls.autoRotate = false; });
 let idleTimer;
-function resetIdleTimer() {
+controls.addEventListener('start', () => {
   clearTimeout(idleTimer);
-  idleTimer = setTimeout(() => { controls.autoRotate = true; }, 3500);
-}
-window.addEventListener('mousemove', resetIdleTimer);
-window.addEventListener('touchmove', resetIdleTimer);
+});
+controls.addEventListener('end', () => {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    controls.autoRotate = true;
+  }, 1500);
+});
 
 /* ==========================================================================
    9. 60FPS ANIMATION LOOP

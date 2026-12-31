@@ -479,6 +479,7 @@ function triggerBalloonBurstPhysics(pos, color) {
 function showFloatingWhiteText(x, y) {
   const textContainer = document.getElementById('floating-text-container');
   if (!textContainer) return;
+  textContainer.innerHTML = '';
 
   const text = getNextUniqueMessage();
   const el = document.createElement('div');

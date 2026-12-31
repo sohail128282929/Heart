@@ -32,5 +32,53 @@
 
     <!-- Main Logic Script -->
     <script type="module" src="./main.js"></script>
-  </body>
+    <audio id="bgMusic" loop>
+  <source src="/meri%20zindagi%20hai%20tu.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()" style="
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+">
+  🎵 Play Music
+</button>
+
+<script>
+  const music = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+  let isPlaying = false;
+
+  function toggleMusic() {
+    if (isPlaying) {
+      music.pause();
+      btn.innerHTML = '🎵 Play Music';
+    } else {
+      music.play();
+      btn.innerHTML = '⏸️ Playing';
+    }
+    isPlaying = !isPlaying;
+  }
+
+  document.body.addEventListener('click', function autoPlayOnce() {
+    if (!isPlaying) {
+      music.play().then(() => {
+        isPlaying = true;
+        btn.innerHTML = '⏸️ Playing';
+      }).catch(() => {});
+    }
+    document.body.removeEventListener('click', autoPlayOnce);
+  });
+</script>
+</body>
 </html>
+

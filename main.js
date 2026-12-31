@@ -5,10 +5,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
    1. ROMANTIC MESSAGES QUEUE (Non-repeating Shuffle System)
    ========================================================================== */
 const romanticMessages = [
-  "I Love You ❤️", "Forever Yours 💕", "My Everything 💖", "Always & Forever 🌹",
-  "My Whole World ✨", "You & Me 💓", "My Sweetheart 💘", "My True Love 💫",
-  "Only You 🌸", "Endless Love 🤝", "My Soulmate 💍", "My Sunshine ☀️",
-  "Stay With Me 🌙", "You're My Magic 🪄", "Simply Yours 🥰", "Crazy For You 💌",
+  "I Love You So Much Noor 💖", "Forever Yours 💕", "You're My Everything 💗", "Always & Forever Yours ✨ ",
+  "Khan ki Noor 👉🏻👈🏻", "A future With You Sounds Beautiful , Mrs Khan 🤭", "My Sweetheart 💘", "Cutie Patotiii",
+  "You're My Fav notification 💗", "I Love u Noor Bbg 💓", "My Soulmate 💍", "My Favourite Daydream — Noor 🦋",
+  "Love You Infinity 🐣", "From A beautiful friendship To My Fav person 🥹🩷", "Khan loves uh more Noor 🤙 ", "Wanna be Mine forever?👀",
   "You Complete Me 🧩", "Heart To Heart 💓", "My Happiness 🌈", "Love Of My Life 💎",
   "Dream Come True 🌟", "Holding You Close 🫂", "My Sweet Angel 🕊️", "You Light My Soul 🕯️",
   "One In A Million 💎", "Forever In Love 🌷", "With You Always 🌺", "My Safe Place 🏡",

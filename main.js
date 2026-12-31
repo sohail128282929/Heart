@@ -38,8 +38,8 @@ function getNextUniqueMessage() {
   return messageQueue.pop();
 }
 
-  /* ==========================================================================
-   2. AUDIO SYNTHESIZER (Cute UI Heart-React Pop)
+/* ==========================================================================
+   2. AUDIO SYNTHESIZER (Crisp Balloon Pop & Harmonic Chime)
    ========================================================================== */
 let audioCtx = null;
 function playBalloonPopSound() {
@@ -49,47 +49,32 @@ function playBalloonPopSound() {
 
     const now = audioCtx.currentTime;
 
-    // 1. Cute "Bloop" Bubble Pitch (Bahut chhota 45ms ka sweep)
+    // Pop body
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(380, now);
-    osc.frequency.exponentialRampToValueAtTime(880, now + 0.045);
-
-    gain.gain.setValueAtTime(0.18, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-
+    osc.frequency.setValueAtTime(620, now);
+    osc.frequency.exponentialRampToValueAtTime(1400, now + 0.08);
+    gain.gain.setValueAtTime(0.4, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start(now);
-    osc.stop(now + 0.05);
+    osc.stop(now + 0.25);
 
-    // 2. Soft Airy "Pop" Click (Real bubble phootne ka halka sa touch)
-    const bufferSize = audioCtx.sampleRate * 0.015; // 15ms micro-burst
-    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-    const data = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
-    }
-
-    const noise = audioCtx.createBufferSource();
-    noise.buffer = noiseBuffer;
-
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 1800;
-    filter.Q.value = 1.5;
-
-    const noiseGain = audioCtx.createGain();
-    noiseGain.gain.setValueAtTime(0.12, now + 0.02);
-    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-    noise.connect(filter);
-    filter.connect(noiseGain);
-    noiseGain.connect(audioCtx.destination);
-    noise.start(now + 0.02);
+    // Sparkle chime
+    const osc2 = audioCtx.createOscillator();
+    const gain2 = audioCtx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(950, now + 0.02);
+    osc2.frequency.exponentialRampToValueAtTime(1900, now + 0.2);
+    gain2.gain.setValueAtTime(0.25, now + 0.02);
+    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+    osc2.connect(gain2);
+    gain2.connect(audioCtx.destination);
+    osc2.start(now + 0.02);
+    osc2.stop(now + 0.3);
   } catch (e) {}
-}
 
 
 /* ==========================================================================

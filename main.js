@@ -39,7 +39,7 @@ function getNextUniqueMessage() {
 }
 
 /* ==========================================================================
-   2. AUDIO SYNTHESIZER (Crisp Balloon Pop & Harmonic Chime)
+   2. AUDIO SYNTHESIZER (Soft Romantic Musical Chime)
    ========================================================================== */
 let audioCtx = null;
 function playBalloonPopSound() {
@@ -49,33 +49,43 @@ function playBalloonPopSound() {
 
     const now = audioCtx.currentTime;
 
-    // Pop body
+    // Soft Romantic Notes (C5, E5, G5, B5 - Dreamy Chord)
+    const notes = [523.25, 659.25, 783.99, 987.77];
+    const randomNote = notes[Math.floor(Math.random() * notes.length)];
+
+    // Main Soft Bell Tone
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(620, now);
-    osc.frequency.exponentialRampToValueAtTime(1400, now + 0.08);
-    gain.gain.setValueAtTime(0.4, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.frequency.setValueAtTime(randomNote, now);
+
+    // Smooth Fade-in & Fade-out (No harsh click/pop)
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.14, now + 0.03); // Halka aur soft volume
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start(now);
-    osc.stop(now + 0.25);
+    osc.stop(now + 0.65);
 
-    // Sparkle chime
+    // Subtle High Sparkle Harmonic
     const osc2 = audioCtx.createOscillator();
     const gain2 = audioCtx.createGain();
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(950, now + 0.02);
-    osc2.frequency.exponentialRampToValueAtTime(1900, now + 0.2);
-    gain2.gain.setValueAtTime(0.25, now + 0.02);
-    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(randomNote * 2, now + 0.04);
+
+    gain2.gain.setValueAtTime(0.001, now + 0.04);
+    gain2.gain.linearRampToValueAtTime(0.05, now + 0.07);
+    gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+
     osc2.connect(gain2);
     gain2.connect(audioCtx.destination);
-    osc2.start(now + 0.02);
-    osc2.stop(now + 0.3);
+    osc2.start(now + 0.04);
+    osc2.stop(now + 0.5);
   } catch (e) {}
 }
+
 
 /* ==========================================================================
    3. THREE.JS SCENE, CAMERA & RENDERER SETUP
